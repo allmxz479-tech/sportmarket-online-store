@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportMarket — спортивные товары</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">SPORT<span>MARKET</span></a>
+  <nav><a href="#catalog">Каталог</a><a href="#cart">Корзина <b id="cart-count">0</b></a><a href="#orders">Мои заказы</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">МАГАЗИН СПОРТИВНЫХ ТОВАРОВ</p><h1>Тренируйся.<br><span>Достигай большего.</span></h1>
+    <p>Одежда, обувь и оборудование для активной жизни.</p><a class="primary-link" href="#catalog">Перейти в каталог</a></div>
+    <div class="hero-mark">SM<span>+</span></div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="section-head"><div><p class="eyebrow">ВЫБИРАЙ СВОЁ</p><h2>Каталог товаров</h2></div>
+      <select id="category-filter" aria-label="Фильтр по категории">
+        <option value="all">Все категории</option><option value="Одежда">Одежда</option>
+        <option value="Обувь">Обувь</option><option value="Инвентарь">Инвентарь</option><option value="Аксессуары">Аксессуары</option>
+      </select>
+    </div>
+    <div id="products" class="products"></div>
+  </section>
+
+  <section id="cart" class="section panel">
+    <div class="section-head"><div><p class="eyebrow">ВАШ ВЫБОР</p><h2>Корзина</h2></div><button id="clear-cart" class="ghost">Очистить корзину</button></div>
+    <div id="cart-items"><p class="muted">Корзина пока пуста. Добавьте товары из каталога.</p></div>
+    <div class="cart-total">Итого: <strong id="cart-total">0 ₽</strong></div>
+  </section>
+
+  <section id="checkout" class="section">
+    <p class="eyebrow">ПОКУПКА</p><h2>Оформление заказа</h2>
+    <form id="checkout-form" class="checkout-form">
+      <label>Имя покупателя<input name="name" required minlength="2" placeholder="Например, Иван"></label>
+      <label>Телефон<input name="phone" required type="tel" placeholder="+7 (900) 000-00-00"></label>
+      <label class="wide">Адрес доставки или пункт самовывоза<input name="address" required placeholder="Город, улица, дом или пункт выдачи"></label>
+      <label>Способ получения<select name="delivery" required><option value="">Выберите способ</option><option>Курьерская доставка</option><option>Самовывоз</option></select></label>
+      <label>Способ оплаты<select name="payment" required><option value="">Выберите оплату</option><option>При получении</option><option>Банковская карта (демо)</option></select></label>
+      <button class="primary wide" type="submit">Оформить заказ</button>
+      <p id="form-message" class="message wide" role="status"></p>
+    </form>
+  </section>
+
+  <section id="orders" class="section panel">
+    <div class="section-head"><div><p class="eyebrow">ИСТОРИЯ ПОКУПОК</p><h2>Список заказов</h2></div><button id="clear-orders" class="ghost">Очистить список</button></div>
+    <div id="orders-list"><p class="muted">Оформленных заказов пока нет.</p></div>
+  </section>
+</main>
+<footer>© 2026 SportMarket · Демонстрационный учебный проект</footer>
+<script src="script.js"></script>
+</body>
+</html>
